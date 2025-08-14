@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorador Drones - Loja</title>
+    <!-- Incluindo Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Definindo as variáveis CSS para os temas */
+        :root {
+            /* Tema Escuro (Padrão) */
+            --bg-primary: #0d1117;
+            --bg-secondary: #1a202c;
+            --text-primary: #e6e6e6;
+            --text-secondary: #a0aec0;
+            --link-primary: #e6e6e6;
+            --link-hover: #93c5fd;
+            --btn-bg: #3b82f6;
+            --btn-hover-shadow: rgba(59, 130, 246, 0.7);
+            --card-bg: #1f2937;
+        }
+
+        /* Variáveis para o Tema Claro */
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f7fafc;
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --link-primary: #1a202c;
+            --link-hover: #4c51bf;
+            --btn-bg: #4c51bf;
+            --btn-hover-shadow: rgba(76, 81, 191, 0.7);
+            --card-bg: #edf2f7;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary); /* Usa a variável do tema */
+            color: var(--text-primary); /* Usa a variável do tema */
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .gradient-bg {
+            background: radial-gradient(circle at top center, var(--bg-secondary) 0%, var(--bg-primary) 70%);
+        }
+
+        .btn-nasa {
+            background-color: var(--btn-bg);
+            transition: all 0.3s ease;
+        }
+        .btn-nasa:hover {
+            box-shadow: 0 0 15px var(--btn-hover-shadow);
+        }
+
+        .card-bg {
+            background-color: var(--card-bg);
+            border-color: var(--text-secondary);
+        }
+
+        /* Estilos para o modal do carrinho */
+        .cart-modal {
+            background-color: var(--card-bg);
+        }
+
+        .cart-overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+    </style>
+</head>
+<body class="gradient-bg" data-theme="dark">
+
+    <!-- Navbar igual à página inicial -->
+    <nav class="w-full z-50 p-4 transition-colors duration-300" style="background-color: var(--bg-secondary);">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold tracking-widest uppercase" style="color: var(--link-primary);">Explorador Drones</a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="index.html" class="font-medium hover:underline transition-colors" style="color: var(--link-primary);">Início</a>
+                <a href="loja.html" class="font-medium hover:underline transition-colors" style="color: var(--link-primary);">Loja</a>
+                <a href="servicos.html" class="font-medium hover:underline transition-colors" style="color: var(--link-primary);">Serviços</a>
+                <a href="contato.html" class="font-medium hover:underline transition-colors" style="color: var(--link-primary);">Contato</a>
+                <!-- Ícone do carrinho e botão do tema -->
+                <button id="cart-btn" class="relative p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400 transition-colors duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color: var(--link-primary);">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">0</span>
+                </button>
+                <button id="theme-toggle-btn" class="p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400 transition-colors duration-300">
+                    <svg id="sun-icon" class="w-6 h-6 text-gray-400 hover:text-yellow-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg id="moon-icon" class="w-6 h-6 text-gray-400 hover:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+            <!-- Menu mobile -->
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        <!-- Menu dropdown para mobile -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 text-center" style="background-color: var(--bg-secondary);">
+            <a href="index.html" class="block py-2" style="color: var(--link-primary);">Início</a>
+            <a href="loja.html" class="block py-2" style="color: var(--link-primary);">Loja</a>
+            <a href="servicos.html" class="block py-2" style="color: var(--link-primary);">Serviços</a>
+            <a href="contato.html" class="block py-2" style="color: var(--link-primary);">Contato</a>
+        </div>
+    </nav>
+
+    <main class="container mx-auto mt-24 p-6 md:p-10 text-center">
+        <section class="py-20">
+            <h1 class="text-6xl md:text-8xl font-extrabold leading-tight">
+                Nossa Loja
+            </h1>
+            <p class="text-xl md:text-2xl mt-4">
+                Encontre o equipamento perfeito para sua próxima missão de exploração.
+            </p>
+        </section>
+
+        <!-- Grade de Produtos -->
+        <section class="my-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Cartão de Produto 1 -->
+            <div class="card-bg rounded-xl shadow-lg border p-6 flex flex-col items-center text-center">
+                <img src="https://placehold.co/400x300/1a202c/e6e6e6?text=Drone+Explorer" alt="Drone Explorer" class="w-full h-48 object-cover rounded-xl mb-4">
+                <h3 class="text-2xl font-bold mb-2">Drone Explorer</h3>
+                <p class="text-md text-secondary mb-4">Um drone robusto e versátil, ideal para iniciantes e missões de reconhecimento.</p>
+                <span class="text-2xl font-bold mb-4">R$ 1.999,00</span>
+                <button class="px-6 py-3 font-semibold rounded-full shadow-lg btn-nasa w-full add-to-cart" data-name="Drone Explorer" data-price="1999.00">
+                    Comprar
+                </button>
+            </div>
+
+            <!-- Cartão de Produto 2 -->
+            <div class="card-bg rounded-xl shadow-lg border p-6 flex flex-col items-center text-center">
+                <img src="https://placehold.co/400x300/1a202c/e6e6e6?text=Drone+Astro" alt="Drone Astro" class="w-full h-48 object-cover rounded-xl mb-4">
+                <h3 class="text-2xl font-bold mb-2">Drone Astro</h3>
+                <p class="text-md text-secondary mb-4">O carro-chefe da nossa linha, com câmera de alta resolução e autonomia de voo estendida.</p>
+                <span class="text-2xl font-bold mb-4">R$ 4.500,00</span>
+                <button class="px-6 py-3 font-semibold rounded-full shadow-lg btn-nasa w-full add-to-cart" data-name="Drone Astro" data-price="4500.00">
+                    Comprar
+                </button>
+            </div>
+
+            <!-- Cartão de Produto 3 -->
+            <div class="card-bg rounded-xl shadow-lg border p-6 flex flex-col items-center text-center">
+                <img src="https://placehold.co/400x300/1a202c/e6e6e6?text=Drone+Meteoro" alt="Drone Meteoro" class="w-full h-48 object-cover rounded-xl mb-4">
+                <h3 class="text-2xl font-bold mb-2">Drone Meteoro</h3>
+                <p class="text-md text-secondary mb-4">Feito para velocidade e agilidade. Perfeito para corridas e manobras extremas.</p>
+                <span class="text-2xl font-bold mb-4">R$ 2.800,00</span>
+                <button class="px-6 py-3 font-semibold rounded-full shadow-lg btn-nasa w-full add-to-cart" data-name="Drone Meteoro" data-price="2800.00">
+                    Comprar
+                </button>
+            </div>
+            
+            <!-- Cartão de Produto 4 -->
+            <div class="card-bg rounded-xl shadow-lg border p-6 flex flex-col items-center text-center">
+                <img src="https://placehold.co/400x300/1a202c/e6e6e6?text=Kit+Acessórios" alt="Kit de Acessórios" class="w-full h-48 object-cover rounded-xl mb-4">
+                <h3 class="text-2xl font-bold mb-2">Kit de Acessórios Pro</h3>
+                <p class="text-md text-secondary mb-4">Baterias extras, hélices de reposição e bolsa de transporte para sua missão.</p>
+                <span class="text-2xl font-bold mb-4">R$ 450,00</span>
+                <button class="px-6 py-3 font-semibold rounded-full shadow-lg btn-nasa w-full add-to-cart" data-name="Kit de Acessórios Pro" data-price="450.00">
+                    Comprar
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal do Carrinho -->
+    <div id="cart-modal" class="hidden fixed inset-0 flex items-center justify-center z-50">
+        <div class="cart-overlay absolute inset-0"></div>
+        <div class="cart-modal w-full max-w-lg p-6 rounded-xl shadow-2xl relative z-10 mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-3xl font-bold">Seu Carrinho</h2>
+                <button id="close-cart-btn" class="text-gray-400 hover:text-red-500 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div id="cart-items" class="space-y-4">
+                <!-- Itens do carrinho serão inseridos aqui pelo JavaScript -->
+                <p class="text-center text-gray-500">Seu carrinho está vazio.</p>
+            </div>
+            <div id="cart-summary" class="mt-6 pt-4 border-t" style="border-color: var(--text-secondary);">
+                <div class="flex justify-between items-center font-bold text-xl">
+                    <span>Total:</span>
+                    <span id="cart-total">R$ 0,00</span>
+                </div>
+                <button class="mt-4 px-6 py-3 font-semibold rounded-full shadow-lg btn-nasa w-full">
+                    Finalizar Compra
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão de Voltar ao Topo -->
+    <button id="back-to-top-btn" class="fixed bottom-5 right-5 p-3 rounded-full btn-nasa text-white shadow-lg transition-opacity duration-300 opacity-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
+
+    <!-- Rodapé -->
+    <footer class="p-6 text-center text-gray-500 transition-colors duration-300" style="background-color: var(--bg-secondary);">
+        <p>&copy; 2025 Explorador Drones. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- JavaScript para o menu mobile, a alternância de tema, o carrinho e o botão de voltar ao topo -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const body = document.body;
+            const moonIcon = document.getElementById('moon-icon');
+            const sunIcon = document.getElementById('sun-icon');
+            const backToTopBtn = document.getElementById('back-to-top-btn');
+            
+            // Lógica para o menu mobile
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Lógica para alternar o tema
+            const currentTheme = localStorage.getItem('theme') || 'dark';
+            
+            function applyTheme(theme) {
+                body.setAttribute('data-theme', theme);
+                if (theme === 'dark') {
+                    moonIcon.classList.remove('hidden');
+                    sunIcon.classList.add('hidden');
+                } else {
+                    moonIcon.classList.add('hidden');
+                    sunIcon.classList.remove('hidden');
+                }
+                localStorage.setItem('theme', theme);
+            }
+            applyTheme(currentTheme);
+
+            themeToggleBtn.addEventListener('click', () => {
+                const newTheme = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                applyTheme(newTheme);
+            });
+
+            // Lógica para o botão de voltar ao topo
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.remove('opacity-0');
+                    backToTopBtn.classList.add('opacity-100');
+                } else {
+                    backToTopBtn.classList.remove('opacity-100');
+                    backToTopBtn.classList.add('opacity-0');
+                }
+            });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Lógica do Carrinho de Compras
+            const cart = [];
+            const cartBtn = document.getElementById('cart-btn');
+            const cartModal = document.getElementById('cart-modal');
+            const closeCartBtn = document.getElementById('close-cart-btn');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            const cartCountElement = document.getElementById('cart-count');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+
+            // Abrir e fechar o modal
+            cartBtn.addEventListener('click', () => {
+                cartModal.classList.remove('hidden');
+            });
+
+            closeCartBtn.addEventListener('click', () => {
+                cartModal.classList.add('hidden');
+            });
+
+            cartModal.addEventListener('click', (e) => {
+                if (e.target === cartModal) {
+                    cartModal.classList.add('hidden');
+                }
+            });
+
+            // Função para renderizar o carrinho
+            function renderCart() {
+                cartItemsContainer.innerHTML = '';
+                let total = 0;
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p class="text-center text-gray-500">Seu carrinho está vazio.</p>';
+                } else {
+                    cart.forEach((item, index) => {
+                        const itemElement = document.createElement('div');
+                        itemElement.classList.add('flex', 'justify-between', 'items-center', 'py-2');
+                        itemElement.innerHTML = `
+                            <span>${item.name}</span>
+                            <div class="flex items-center">
+                                <span class="font-bold mr-4">R$ ${item.price.toFixed(2)}</span>
+                                <button class="text-red-500 remove-from-cart-btn" data-index="${index}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                            </div>
+                        `;
+                        cartItemsContainer.appendChild(itemElement);
+                        total += item.price;
+                    });
+                }
+                cartTotalElement.textContent = `R$ ${total.toFixed(2)}`;
+                cartCountElement.textContent = cart.length;
+            }
+
+            // Adicionar item ao carrinho
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const name = e.target.dataset.name;
+                    const price = parseFloat(e.target.dataset.price);
+                    cart.push({ name, price });
+                    renderCart();
+                });
+            });
+
+            // Remover item do carrinho
+            cartItemsContainer.addEventListener('click', (e) => {
+                if (e.target.closest('.remove-from-cart-btn')) {
+                    const index = e.target.closest('.remove-from-cart-btn').dataset.index;
+                    cart.splice(index, 1);
+                    renderCart();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
